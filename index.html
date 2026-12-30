@@ -1,0 +1,46 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
+    <meta name="color-scheme" content="light dark" />
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      rel="preload"
+      as="style"
+      href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans:wght@400;500;600&family=Instrument+Serif&family=Noto+Sans+Ethiopic:wght@400;500;600&family=Noto+Serif+Ethiopic&display=swap"
+      onload="this.onload=null;this.rel='stylesheet'"
+    />
+    <noscript>
+      <link
+        rel="stylesheet"
+        href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans:wght@400;500;600&family=Instrument+Serif&family=Noto+Sans+Ethiopic:wght@400;500;600&family=Noto+Serif+Ethiopic&display=swap"
+      />
+    </noscript>
+    <script>
+      try {
+        var saved = localStorage.getItem('color-scheme');
+        if (saved === 'light' || saved === 'dark') {
+          document.querySelector('meta[name="color-scheme"]').content = saved;
+          document.documentElement.dataset.theme = saved;
+        }
+      } catch (e) {}
+    </script>
+    <link rel="icon" type="image/png" href="/favicon.png" />
+    <title>ቅኔ Tag — An ETTE Pilot Proposal</title>
+    <meta
+      name="description"
+      content="Explore the Qine Tag digital artisan story-tag prototype and proposed ETTE retail pilot."
+    />
+    <meta property="og:title" content="ቅኔ Tag — An ETTE Pilot Proposal" />
+    <meta
+      property="og:description"
+      content="Explore Qine Tag, ETTE’s interactive system for connecting shoppers with Ethiopian artisans, craft stories, authenticity details, and maker payouts."
+    />
+  </head>
+  <body>
+    <div id="root"></div>
+    <script type="module" src="/src/main.tsx"></script>
+  </body>
+</html>

@@ -1,0 +1,10 @@
+{
+  "description": "Explore Qine Tag, ETTE’s interactive system for connecting shoppers with Ethiopian artisans, craft stories, authenticity details, and maker payouts.",
+  "robots": {
+    "index": false
+  },
+  "accessibility": {
+    "addBypassLinks": false,
+    "ignoreReducedMotion": false
+  }
+}

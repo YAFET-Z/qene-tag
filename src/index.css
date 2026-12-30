@@ -1,0 +1,151 @@
+@import 'tailwindcss';
+
+@theme {
+  --color-paper: #F6F5F2;
+  --color-recess: #EDEAE3;
+  --color-ink: #141414;
+  --color-muted: #5C5954;
+  --color-line: #D6D1C7;
+  --color-control: #888075;
+  --color-clay: #A43820;
+  --color-scrim: rgb(20 20 20 / 40%);
+  --font-sans: 'IBM Plex Sans', 'Noto Sans Ethiopic', sans-serif;
+  --font-display: 'Instrument Serif', 'Noto Serif Ethiopic', serif;
+}
+
+@layer base {
+  :root {
+    --paper-light: #F6F5F2;
+    --paper-dark: #191714;
+    --recess-light: #EDEAE3;
+    --recess-dark: #24211D;
+    --ink-light: #141414;
+    --ink-dark: #F2EBE0;
+    --muted-light: #5C5954;
+    --muted-dark: #BEB4A6;
+    --line-light: #D6D1C7;
+    --line-dark: #4B443C;
+    --control-light: #888075;
+    --control-dark: #85796C;
+    --clay-light: #A43820;
+    --clay-dark: #E08A6D;
+    --scrim-light: rgb(20 20 20 / 40%);
+    --scrim-dark: rgb(0 0 0 / 68%);
+
+    /* Base light fallback tokens */
+    --color-paper: var(--paper-light);
+    --color-recess: var(--recess-light);
+    --color-ink: var(--ink-light);
+    --color-muted: var(--muted-light);
+    --color-line: var(--line-light);
+    --color-control: var(--control-light);
+    --color-clay: var(--clay-light);
+    --color-scrim: var(--scrim-light);
+
+    color-scheme: light dark;
+    accent-color: var(--color-clay);
+    scrollbar-color: var(--color-control) var(--color-recess);
+    -webkit-font-smoothing: antialiased;
+    -moz-osx-font-smoothing: grayscale;
+    scroll-behavior: smooth;
+  }
+
+  :root:has(> head > meta[name='color-scheme'][content='dark']) {
+    color-scheme: dark;
+  }
+
+  :root:has(> head > meta[name='color-scheme'][content='light']) {
+    color-scheme: light;
+  }
+
+  /* Fallback tokens for browsers without light-dark() or :has() */
+  @media (prefers-color-scheme: dark) {
+    :root:not([data-theme='light']) {
+      --color-paper: var(--paper-dark);
+      --color-recess: var(--recess-dark);
+      --color-ink: var(--ink-dark);
+      --color-muted: var(--muted-dark);
+      --color-line: var(--line-dark);
+      --color-control: var(--control-dark);
+      --color-clay: var(--clay-dark);
+      --color-scrim: var(--scrim-dark);
+    }
+  }
+
+  html[data-theme='dark'] {
+    color-scheme: dark;
+    --color-paper: var(--paper-dark);
+    --color-recess: var(--recess-dark);
+    --color-ink: var(--ink-dark);
+    --color-muted: var(--muted-dark);
+    --color-line: var(--line-dark);
+    --color-control: var(--control-dark);
+    --color-clay: var(--clay-dark);
+    --color-scrim: var(--scrim-dark);
+  }
+
+  html[data-theme='light'] {
+    color-scheme: light;
+  }
+
+  @supports (color: light-dark(white, black)) {
+    :root {
+      --color-paper: light-dark(var(--paper-light), var(--paper-dark));
+      --color-recess: light-dark(var(--recess-light), var(--recess-dark));
+      --color-ink: light-dark(var(--ink-light), var(--ink-dark));
+      --color-muted: light-dark(var(--muted-light), var(--muted-dark));
+      --color-line: light-dark(var(--line-light), var(--line-dark));
+      --color-control: light-dark(var(--control-light), var(--control-dark));
+      --color-clay: light-dark(var(--clay-light), var(--clay-dark));
+      --color-scrim: light-dark(var(--scrim-light), var(--scrim-dark));
+    }
+  }
+
+  @supports not (scrollbar-color: auto) {
+    *::-webkit-scrollbar {
+      width: 10px;
+      height: 10px;
+    }
+    *::-webkit-scrollbar-thumb {
+      background: var(--color-control);
+    }
+    *::-webkit-scrollbar-track {
+      background: var(--color-recess);
+    }
+  }
+
+  body {
+    background: var(--color-paper);
+    color: var(--color-ink);
+    font-variant-numeric: tabular-nums;
+    font-size-adjust: from-font;
+  }
+
+  .font-display {
+    font-size-adjust: from-font;
+  }
+
+  button:not(:disabled), summary {
+    cursor: pointer;
+  }
+
+  button:disabled {
+    cursor: not-allowed;
+  }
+
+  :where(a, button, input, select, textarea, summary, [role='button'], [role='tab']):focus-visible {
+    outline: 2px solid var(--color-clay);
+    outline-offset: 2px;
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    *,
+    *::before,
+    *::after {
+      animation-duration: 0.01ms !important;
+      animation-iteration-count: 1 !important;
+      scroll-behavior: auto !important;
+      transition-duration: 0.01ms !important;
+    }
+  }
+}
